@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Proposal for Regina Grace</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Georgia", serif;
+      background: linear-gradient(135deg, #f5e6e8, #e2d1c3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      overflow: hidden;
+    }
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 600px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      z-index: 2;
+      position: relative;
+      animation: fadeIn 2s ease;
+    }
+    h1 { color: #8b0000; margin-bottom: 15px; }
+    p {
+      font-size: 1.1rem;
+      margin: 10px 0 20px;
+      line-height: 1.5;
+    }
+    .btn {
+      margin: 10px;
+      padding: 12px 28px;
+      border-radius: 30px;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .yes { background:#8b0000; color:#fff; }
+    .yes:hover { background:#a83232; }
+    .no { background:#ccc; }
+    .no:hover { background:#aaa; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    /* Animasi bunga mawar */
+    .rose {
+      position: fixed;
+      top: -80px;
+      font-size: 28px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Overlay pesan */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+    }
+    .overlay.show { display: flex; }
+    .message {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      max-width: 90%;
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+    .message h2 { color: #8b0000; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Regina Grace</h1>
+    <p>
+      There are countless ways to express one’s feelings—through words, through actions, or through time itself.<br><br>
+      But today, September 22, 2025, allow me to ask simply and sincerely:
+    </p>
+    <h2 style="color:#8b0000; margin: 20px 0;">Will you be my partner in this journey of life?</h2>
+    <button id="yesBtn" class="btn yes">Yes ❤️</button>
+    <button id="noBtn" class="btn no">No</button>
+  </div>
+
+  <!-- Overlay -->
+  <div id="overlay" class="overlay">
+    <div class="message" id="overlayMsg">
+      <h2></h2>
+      <p></p>
+      <button id="closeBtn" class="btn yes">Close</button>
+    </div>
+  </div>
+
+  <!-- Musik romantis -->
+  <audio id="bgMusic" preload="auto" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const overlay = document.getElementById('overlay');
+    const overlayMsg = document.getElementById('overlayMsg');
+    const closeBtn = document.getElementById('closeBtn');
+    const music = document.getElementById('bgMusic');
+
+    yesBtn.addEventListener('click', () => {
+      overlayMsg.querySelector('h2').textContent = "Thank you ❤️";
+      overlayMsg.querySelector('p').textContent = "You made me the happiest person alive.";
+      overlay.classList.add('show');
+
+      // Mainkan musik setelah klik (iPhone friendly)
+      music.play().catch(()=>{});
+
+      // Animasi mawar jatuh
+      for (let i = 0; i < 25; i++) {
+        createRose();
+      }
+    });
+
+    noBtn.addEventListener('click', () => {
+      overlayMsg.querySelector('h2').textContent = "Thank you for your honesty";
+      overlayMsg.querySelector('p').textContent = "I’ll always cherish your presence.";
+      overlay.classList.add('show');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      overlay.classList.remove('show');
+    });
+
+    function createRose() {
+      const rose = document.createElement('div');
+      rose.className = 'rose';
+      rose.textContent = '🌹';
+      rose.style.left = Math.random() * 100 + 'vw';
+      rose.style.animationDuration = (3 + Math.random() * 3) + 's';
+      rose.style.fontSize = (20 + Math.random() * 20) + 'px';
+      document.body.appendChild(rose);
+      setTimeout(() => rose.remove(), 8000);
+    }
+  </script>
+</body>
+</html>
